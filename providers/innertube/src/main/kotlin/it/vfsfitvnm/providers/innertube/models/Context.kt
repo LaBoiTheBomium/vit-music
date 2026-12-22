@@ -170,7 +170,7 @@ data class Context(
             client = Client(
                 clientId = 67,
                 clientName = "WEB_REMIX",
-                clientVersion = "1.20220606.03.00",
+                clientVersion = "1.20260213.01.00",
                 platform = "DESKTOP",
                 userAgent = UserAgents.DESKTOP,
                 referer = "https://music.youtube.com/",
@@ -178,15 +178,31 @@ data class Context(
             )
         )
 
+        val DefaultAndroidVR = Context(
+            client = Client(
+                clientId = 28,
+                clientName = "ANDROID_VR",
+                clientVersion = "1.65.10",
+                deviceMake = "Oculus",
+                deviceModel = "Quest 3",
+                osName = "Android",
+                osVersion = "12L",
+                androidSdkVersion = 32,
+                userAgent = UserAgents.ANDROID_VR,
+                apiKey = "AIzaSyA8eiZmM1FaDVjRy-df2KTyQ_vz_yYM39w",
+                music = false
+            )
+        )
+
         val DefaultIOS = Context(
             client = Client(
                 clientId = 5,
                 clientName = "IOS",
-                clientVersion = "20.03.02",
+                clientVersion = "20.10.4",
                 deviceMake = "Apple",
                 deviceModel = "iPhone16,2",
                 osName = "iPhone",
-                osVersion = "18.2.1.22C161",
+                osVersion = "18.3.2.22D82",
                 acceptHeader = "text/html,application/xhtml+xml,application/xml;q=0.9,image/avif,image/webp,*/*;q=0.8",
                 userAgent = UserAgents.IOS,
                 apiKey = "AIzaSyB-63vPrdThhKuerbB2N_l7Kwwcxj6yUAc",
@@ -198,11 +214,11 @@ data class Context(
             client = Client(
                 clientId = 3,
                 clientName = "ANDROID",
-                clientVersion = "19.44.38",
+                clientVersion = "20.10.38",
                 osName = "Android",
-                osVersion = "11",
+                osVersion = "14",
                 platform = "MOBILE",
-                androidSdkVersion = 30,
+                androidSdkVersion = 34,
                 userAgent = UserAgents.ANDROID,
                 apiKey = "AIzaSyA8eiZmM1FaDVjRy-df2KTyQ_vz_yYM39w",
                 music = false
@@ -213,10 +229,10 @@ data class Context(
             client = Client(
                 clientId = 21,
                 clientName = "ANDROID_MUSIC",
-                clientVersion = "7.27.52",
+                clientVersion = "8.05.51",
                 platform = "MOBILE",
-                osVersion = "11",
-                androidSdkVersion = 30,
+                osVersion = "14",
+                androidSdkVersion = 34,
                 userAgent = UserAgents.ANDROID_MUSIC,
                 apiKey = "AIzaSyAOghZGza2MQSZkY_zfZ370N-PUdXEo8AI",
                 music = true
@@ -227,7 +243,7 @@ data class Context(
             client = Client(
                 clientId = 7,
                 clientName = "TVHTML5",
-                clientVersion = "7.20241201.18.00",
+                clientVersion = "7.20250219.14.00",
                 platform = "TV",
                 userAgent = UserAgents.TV,
                 referer = "https://www.youtube.com/",
@@ -250,11 +266,13 @@ val validCountryCodes =
 @Suppress("MaximumLineLength")
 object UserAgents {
     const val DESKTOP =
-        "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/74.0.3729.157 Safari/537.36"
-    const val ANDROID = "com.google.android.youtube/19.44.38 (Linux; U; Android 11) gzip"
+        "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/133.0.0.0 Safari/537.36"
+    const val ANDROID = "com.google.android.youtube/20.10.38 (Linux; U; Android 14) gzip"
     const val ANDROID_MUSIC =
-        "com.google.android.apps.youtube.music/7.27.52 (Linux; U; Android 11) gzip"
-    const val PLAYSTATION = "Mozilla/5.0 (PlayStation 4 5.55) AppleWebKit/601.2 (KHTML, like Gecko)"
-    const val IOS = "com.google.ios.youtube/20.03.02 (iPhone16,2; U; CPU iOS 18_2_1 like Mac OS X;)"
-    const val TV = "Mozilla/5.0 (ChromiumStylePlatform) Cobalt/Version"
+"com.google.android.apps.youtube.music/8.05.51 (Linux; U; Android 14) gzip"
+const val ANDROID_VR =
+"com.google.android.apps.youtube.vr.oculus/1.65.10 (Linux; U; Android 12L; eureka-user Build/SQ3A.220605.009.A1) gzip"
+const val PLAYSTATION = "Mozilla/5.0 (PlayStation 4 5.55) AppleWebKit/601.2 (KHTML, like Gecko)"
+const val IOS = "com.google.ios.youtube/20.10.4 (iPhone16,2; U; CPU iOS 18_3_2 like Mac OS X;)"
+const val TV = "Mozilla/5.0 (ChromiumStylePlatform) Cobalt/Version"
 }
